@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TVTools Web — Digital Signage</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>TV<span>Tools</span> Web</h1>
+    <nav>
+      <button data-tab="overview" class="active">Aperçu</button>
+      <button data-tab="media">Médias</button>
+      <button data-tab="playlists">Playlists</button>
+      <button data-tab="screens">Écrans</button>
+      <button data-tab="planning">Planning</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-overview" class="tab active">
+      <h2>Aperçu en temps réel</h2>
+      <div id="overview-grid" class="grid"></div>
+    </section>
+
+    <section id="tab-media" class="tab">
+      <h2>Médias</h2>
+      <div class="panel">
+        <div class="dropzone" id="dropzone">Glissez des images ou vidéos ici, ou cliquez pour choisir des fichiers</div>
+        <input type="file" id="file-input" multiple accept="image/*,video/*" hidden>
+      </div>
+      <div class="panel">
+        <table>
+          <thead><tr><th>Aperçu</th><th>Nom</th><th>Type</th><th>Taille</th><th></th></tr></thead>
+          <tbody id="media-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-playlists" class="tab">
+      <h2>Playlists</h2>
+      <div class="panel">
+        <div class="row">
+          <input type="text" id="new-playlist-name" placeholder="Nom de la playlist">
+          <button class="btn" id="btn-add-playlist">Créer</button>
+        </div>
+      </div>
+      <div id="playlists-list"></div>
+    </section>
+
+    <section id="tab-screens" class="tab">
+      <h2>Écrans</h2>
+      <div class="panel">
+        <div class="row">
+          <input type="text" id="new-screen-name" placeholder="Nom de l'écran (ex: Accueil)">
+          <input type="text" id="new-screen-group" placeholder="Groupe (optionnel)">
+          <button class="btn" id="btn-add-screen">Ajouter un écran</button>
+        </div>
+      </div>
+      <div id="screens-list" class="grid"></div>
+    </section>
+
+    <section id="tab-planning" class="tab">
+      <h2>Planning des affectations</h2>
+      <div class="panel">
+        <div class="row">
+          <select id="assign-playlist"></select>
+          <select id="assign-target"></select>
+          <input type="time" id="assign-start" value="00:00">
+          <input type="time" id="assign-end" value="23:59">
+          <input type="number" id="assign-priority" value="0" title="Priorité" style="width:70px">
+          <button class="btn" id="btn-add-assignment">Affecter</button>
+        </div>
+        <div class="row days" id="assign-days">
+          <span class="muted">Jours :</span>
+          <label><input type="checkbox" value="1">Lun</label>
+          <label><input type="checkbox" value="2">Mar</label>
+          <label><input type="checkbox" value="3">Mer</label>
+          <label><input type="checkbox" value="4">Jeu</label>
+          <label><input type="checkbox" value="5">Ven</label>
+          <label><input type="checkbox" value="6">Sam</label>
+          <label><input type="checkbox" value="0">Dim</label>
+          <span class="muted">(aucun = tous les jours)</span>
+        </div>
+      </div>
+      <div class="panel">
+        <table>
+          <thead><tr><th>Playlist</th><th>Cible</th><th>Jours</th><th>Horaires</th><th>Priorité</th><th></th></tr></thead>
+          <tbody id="assignments-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
