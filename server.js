@@ -1,5 +1,6 @@
 const express = require('express');
 const http = require('http');
+const os = require('os');
 const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
@@ -275,6 +276,14 @@ setInterval(() => {
   broadcastState();
 }, 15000);
 
-server.listen(PORT, () => {
-  console.log(`TVTools Web démarré sur http://localhost:${PORT}`);
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`TVTools Web démarré :`);
+  console.log(`  - local   : http://localhost:${PORT}`);
+  for (const nets of Object.values(os.networkInterfaces())) {
+    for (const net of nets || []) {
+      if (net.family === 'IPv4' && !net.internal) {
+        console.log(`  - réseau  : http://${net.address}:${PORT}  ← URL à ouvrir sur vos TV`);
+      }
+    }
+  }
 });
